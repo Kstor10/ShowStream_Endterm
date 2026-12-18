@@ -4,14 +4,14 @@ plugins {
 }
 
 android {
-    namespace = "es.lasalle.endtterm_desarrollointerfaces"
+    namespace = "com.albertodavalos.showstream"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "es.lasalle.endtterm_desarrollointerfaces"
-        minSdk = 27
+        applicationId = "com.albertodavalos.showstream"
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

@@ -1,4 +1,4 @@
-package es.lasalle.endtterm_desarrollointerfaces
+package com.albertodavalos.showstream
 
 import org.junit.Test
 

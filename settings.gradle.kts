@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Endtterm_DesarrolloInterfaces"
+rootProject.name = "ShowStream"
 include(":app")
