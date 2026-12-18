@@ -13,6 +13,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -47,7 +48,7 @@ fun CatalogueScreen(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.app_name), Modifier.weight(1f),
                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            TextButton(onClick = logout, enabled = !busy) { Text(stringResource(R.string.logout)) }
+            TextButton(onClick = logout, enabled = !busy, modifier = Modifier.widthIn(max = 136.dp)) { Text(stringResource(R.string.logout)) }
         }
         Text(stringResource(R.string.catalogue), Modifier.padding(vertical = 12.dp).semantics { heading() },
             style = MaterialTheme.typography.headlineMedium)
@@ -62,7 +63,7 @@ fun CatalogueScreen(
                     state.failed && state.shows.isNotEmpty() -> R.string.cached
                     state.failed -> R.string.load_error
                     else -> R.string.empty
-                }))
+                }), textAlign = TextAlign.Center)
                 if (!state.loading) Button(onClick = retry, enabled = !busy) { Text(stringResource(R.string.retry)) }
             }
         }

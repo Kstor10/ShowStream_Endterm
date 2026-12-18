@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.tooling.preview.Preview
@@ -83,7 +84,7 @@ private fun LoginScreen(state: AuthState, login: (String, String) -> Unit) {
             label = { Text(stringResource(R.string.email)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
             isError = state.invalidEmail,
-            supportingText = if (state.invalidEmail) {{ Text(stringResource(R.string.invalid_email)) }} else null
+            supportingText = if (state.invalidEmail) {{ FieldError(R.string.invalid_email) }} else null
         )
         OutlinedTextField(
             password, { password = it }, width, enabled = !state.busy, singleLine = true,
@@ -96,7 +97,7 @@ private fun LoginScreen(state: AuthState, login: (String, String) -> Unit) {
                 }
             },
             isError = state.missingPassword,
-            supportingText = if (state.missingPassword) {{ Text(stringResource(R.string.missing_password)) }} else null
+            supportingText = if (state.missingPassword) {{ FieldError(R.string.missing_password) }} else null
         )
         Button(
             onClick = { login(email, password) }, enabled = !state.busy,
@@ -115,4 +116,9 @@ private fun LoginScreen(state: AuthState, login: (String, String) -> Unit) {
 @Composable
 private fun LoginPreview() {
     ShowStreamTheme { LoginScreen(AuthState(false)) { _, _ -> } }
+}
+
+@Composable
+internal fun FieldError(message: Int) {
+    Text(stringResource(message), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
 }

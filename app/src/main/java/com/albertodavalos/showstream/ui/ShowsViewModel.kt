@@ -38,7 +38,8 @@ class ShowsViewModel(app: Application) : AndroidViewModel(app) {
             current.update { it.copy(loading = true, failed = false) }
             try {
                 repository.refresh()
-                current.update { it.copy(loading = false) }
+                val saved = repository.shows.first()
+                current.update { it.copy(shows = saved, loading = false) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
