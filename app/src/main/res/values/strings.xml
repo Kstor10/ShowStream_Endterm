@@ -34,4 +34,13 @@
     <string name="premiere">Estreno · %1$s</string>
     <string name="language">Idioma · %1$s</string>
     <string name="network">Cadena o plataforma · %1$s</string>
+    <string name="confirm">Repetir contraseña</string>
+    <string name="register">Registrarse</string>
+    <string name="registering">Creando cuenta…</string>
+    <string name="return_login">Volver al inicio de sesión</string>
+    <string name="mismatch">Repite la misma contraseña.</string>
+    <string name="short_password">Usa al menos ocho caracteres.</string>
+    <string name="exists">Este email ya está registrado.</string>
+    <string name="bad_registration">Revisa el email y usa una contraseña de al menos ocho caracteres.</string>
+    <string name="registration_error">No se pudo crear la cuenta. Comprueba tu conexión e inténtalo de nuevo.</string>
 </resources>

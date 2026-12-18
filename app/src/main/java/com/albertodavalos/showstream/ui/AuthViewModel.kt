@@ -1,7 +1,6 @@
 package com.albertodavalos.showstream.ui
 
 import android.app.Application
-import android.util.Patterns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.albertodavalos.showstream.R
@@ -17,6 +16,9 @@ data class AuthState(
     val busy: Boolean = false,
     val invalidEmail: Boolean = false,
     val missingPassword: Boolean = false,
+    val shortPassword: Boolean = false,
+    val mismatch: Boolean = false,
+    val registered: Boolean = false,
     val message: Int? = null
 )
 
@@ -38,12 +40,40 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
 
     fun login(email: String, password: String) {
         if (current.value.busy) return
-        val badEmail = !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()
+        val badEmail = !validEmail(email)
         if (badEmail || password.isBlank()) {
             current.value = AuthState(false, invalidEmail = badEmail, missingPassword = password.isBlank())
             return
         }
         submit { auth.login(email, password) }
+    }
+
+    fun resetForm() {
+        if (!current.value.busy) current.value = AuthState(false)
+    }
+
+    fun register(email: String, password: String, confirmation: String) {
+        if (current.value.busy) return
+        val errors = registrationErrors(email, password, confirmation)
+        if (errors.invalidEmail || errors.shortPassword || errors.mismatch) {
+            current.value = errors
+            return
+        }
+        current.value = AuthState(false, busy = true)
+        viewModelScope.launch {
+            current.value = try {
+                when (auth.register(email, password)) {
+                    201 -> AuthState(false, registered = true)
+                    400 -> AuthState(false, message = R.string.bad_registration)
+                    409 -> AuthState(false, message = R.string.exists)
+                    else -> AuthState(false, message = R.string.registration_error)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                AuthState(false, message = R.string.registration_error)
+            }
+        }
     }
 
     fun logout(clear: suspend () -> Unit) = submit {

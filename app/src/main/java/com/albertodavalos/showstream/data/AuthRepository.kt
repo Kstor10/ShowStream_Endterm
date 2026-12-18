@@ -21,6 +21,9 @@ private class Credentials(val email: String, val password: String)
 private class AuthResponse(val ok: Boolean)
 
 private interface AuthApi {
+    @POST("register")
+    suspend fun register(@Header("X-Api-Key") key: String, @Body user: Credentials): Response<AuthResponse>
+
     @POST("login")
     suspend fun login(@Header("X-Api-Key") key: String, @Body user: Credentials): Response<AuthResponse>
 }
@@ -42,6 +45,13 @@ class AuthRepository(private val context: Context) {
         check(response.code() == 200 && response.body()?.ok == true)
         context.session.edit { it[signedIn] = true }
         return true
+    }
+
+    suspend fun register(email: String, password: String): Int {
+        check(BuildConfig.AUTH_API_KEY.isNotBlank())
+        val response = api.register(BuildConfig.AUTH_API_KEY, Credentials(email.trim(), password))
+        if (response.code() == 201) check(response.body()?.ok == true)
+        return response.code()
     }
 
     suspend fun logout() {

@@ -1,5 +1,6 @@
 package com.albertodavalos.showstream.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -45,7 +46,23 @@ fun ShowStreamApp(model: AuthViewModel = viewModel()) {
     Scaffold(snackbarHost = { SnackbarHost(messages) }) { padding ->
         NavHost(nav, startDestination = "splash", modifier = Modifier.padding(padding)) {
             composable("splash") { BrandScreen() }
-            composable("login") { LoginScreen(state, model::login) }
+            composable("login") {
+                AccessForm(state, false, { email, password, _ -> model.login(email, password) }) {
+                    model.resetForm()
+                    nav.navigate("register") { launchSingleTop = true }
+                }
+            }
+            composable("register") {
+                val back: () -> Unit = {
+                    if (!state.busy) {
+                        model.resetForm()
+                        nav.popBackStack("login", inclusive = false)
+                    }
+                }
+                BackHandler { back() }
+                LaunchedEffect(state.registered) { if (state.registered) back() }
+                AccessForm(state, true, model::register, back)
+            }
             composable("shows") {
                 if (state.signedIn == true) {
                     val shows: ShowsViewModel = viewModel()
@@ -66,7 +83,11 @@ fun ShowStreamApp(model: AuthViewModel = viewModel()) {
 }
 
 @Composable
-private fun LoginScreen(state: AuthState, login: (String, String) -> Unit) {
+private fun AccessForm(
+    state: AuthState, registering: Boolean,
+    submit: (String, String, String) -> Unit, switch: () -> Unit
+) {
+    var confirmation by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
@@ -96,18 +117,40 @@ private fun LoginScreen(state: AuthState, login: (String, String) -> Unit) {
                     Text(stringResource(if (visible) R.string.hide_password else R.string.show_password))
                 }
             },
-            isError = state.missingPassword,
-            supportingText = if (state.missingPassword) {{ FieldError(R.string.missing_password) }} else null
+            isError = state.missingPassword || state.shortPassword,
+            supportingText = when {
+                state.shortPassword -> ({ FieldError(R.string.short_password) })
+                state.missingPassword -> ({ FieldError(R.string.missing_password) })
+                else -> null
+            }
         )
+        if (registering) {
+            OutlinedTextField(
+                confirmation, { confirmation = it }, width, enabled = !state.busy, singleLine = true,
+                label = { Text(stringResource(R.string.confirm)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                visualTransformation = PasswordVisualTransformation(),
+                isError = state.mismatch,
+                supportingText = if (state.mismatch) {{ FieldError(R.string.mismatch) }} else null
+            )
+        }
         Button(
-            onClick = { login(email, password) }, enabled = !state.busy,
+            onClick = { submit(email, password, confirmation) }, enabled = !state.busy,
             modifier = width.heightIn(min = 52.dp), shape = MaterialTheme.shapes.medium
         ) {
             if (state.busy) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 Spacer(Modifier.width(12.dp))
             }
-            Text(stringResource(if (state.busy) R.string.connecting else R.string.login))
+            Text(stringResource(when {
+                state.busy && registering -> R.string.registering
+                state.busy -> R.string.connecting
+                registering -> R.string.register
+                else -> R.string.login
+            }))
+        }
+        TextButton(onClick = switch, enabled = !state.busy) {
+            Text(stringResource(if (registering) R.string.return_login else R.string.register))
         }
     }
 }
@@ -115,10 +158,16 @@ private fun LoginScreen(state: AuthState, login: (String, String) -> Unit) {
 @Preview(showBackground = true)
 @Composable
 private fun LoginPreview() {
-    ShowStreamTheme { LoginScreen(AuthState(false)) { _, _ -> } }
+    ShowStreamTheme { AccessForm(AuthState(false), false, { _, _, _ -> }, {}) }
 }
 
 @Composable
 internal fun FieldError(message: Int) {
     Text(stringResource(message), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun RegistrationPreview() {
+    ShowStreamTheme { AccessForm(AuthState(false), true, { _, _, _ -> }, {}) }
 }
