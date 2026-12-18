@@ -3,7 +3,7 @@ package com.albertodavalos.showstream.ui
 import android.app.Application
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -71,7 +71,7 @@ private fun ColumnScope.ShowDetails(show: Show) {
     show.officialSite?.let { link ->
         Button(onClick = {
             try {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
+                context.startActivity(Intent(Intent.ACTION_VIEW, link.toUri()))
             } catch (e: ActivityNotFoundException) {
                 Toast.makeText(context, R.string.no_browser, Toast.LENGTH_LONG).show()
             } catch (e: SecurityException) {
