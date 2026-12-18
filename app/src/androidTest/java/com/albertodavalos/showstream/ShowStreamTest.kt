@@ -2,12 +2,17 @@ package com.albertodavalos.showstream
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 class ShowStreamTest {
+    private companion object {
+        // Usuario docente publicado en el enunciado de la práctica (no es un secreto).
+        // La clave del servicio (AUTH_API_KEY) sigue fuera del repositorio, en local.properties.
+        const val TEST_EMAIL = "admin@lasalle.es"
+        const val TEST_PASSWORD = "admin1234"
+    }
+
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     private fun exists(matcher: SemanticsMatcher) =
@@ -18,13 +23,9 @@ class ShowStreamTest {
     }
 
     private fun signIn() {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val fixture = File(context.cacheDir, "login-test.txt")
-        check(fixture.isFile) { "Faltan los datos docentes locales de prueba" }
-        val lines = fixture.readLines()
         val inputs = compose.onAllNodes(hasSetTextAction())
-        inputs[0].performTextInput(lines[0])
-        inputs[1].performTextInput(lines[1])
+        inputs[0].performTextInput(TEST_EMAIL)
+        inputs[1].performTextInput(TEST_PASSWORD)
         compose.onNodeWithText("Iniciar sesión").performScrollTo().performClick()
         awaitNode(hasText("Catálogo de series"))
     }
