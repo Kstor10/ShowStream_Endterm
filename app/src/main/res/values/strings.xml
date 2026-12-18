@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">ShowStream</string>
+    <string name="email">Email</string>
+    <string name="password">Contraseña</string>
+    <string name="show_password">Mostrar</string>
+    <string name="hide_password">Ocultar</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="catalogue">Catálogo de series</string>
+    <string name="invalid_email">Introduce un email válido.</string>
+    <string name="missing_password">Escribe tu contraseña.</string>
+    <string name="denied">El email o la contraseña son incorrectos.</string>
+    <string name="session_error">No se ha podido acceder a la sesión local.</string>
+    <string name="network_error">No se pudo iniciar sesión. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="connecting">Iniciando sesión…</string>
 </resources>

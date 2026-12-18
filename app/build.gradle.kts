@@ -1,6 +1,13 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -13,6 +20,7 @@ android {
         applicationId = "com.albertodavalos.showstream"
         minSdk = 26
         targetSdk = 37
+        buildConfigField("String", "AUTH_API_KEY", "\"${localProps.getProperty("AUTH_API_KEY", "")}\"")
         versionCode = 1
         versionName = "1.0"
 
@@ -32,10 +40,17 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
 dependencies {
+    implementation(libs.navigation.compose)
+    implementation(libs.datastore)
+    implementation(libs.lifecycle.ui)
+    implementation(libs.lifecycle.vm)
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.gson)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

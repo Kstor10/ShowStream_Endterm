@@ -21,18 +21,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.albertodavalos.showstream.ui.ShowStreamApp
 import com.albertodavalos.showstream.ui.theme.ShowStreamTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { ShowStreamTheme { BrandScreen() } }
+        setContent { ShowStreamTheme { ShowStreamApp() } }
     }
 }
 
 @Composable
-private fun BrandScreen() {
+internal fun BrandScreen() {
     Surface(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.safeDrawingPadding(),
