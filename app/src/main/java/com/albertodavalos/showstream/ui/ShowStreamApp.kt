@@ -16,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.albertodavalos.showstream.BrandScreen
 import com.albertodavalos.showstream.R
 import com.albertodavalos.showstream.ui.theme.ShowStreamTheme
@@ -47,8 +49,16 @@ fun ShowStreamApp(model: AuthViewModel = viewModel()) {
                 if (state.signedIn == true) {
                     val shows: ShowsViewModel = viewModel()
                     val catalogue by shows.state.collectAsStateWithLifecycle()
-                    CatalogueScreen(catalogue, state.busy, shows::refresh, { model.logout(shows::clear) })
+                    CatalogueScreen(catalogue, state.busy, shows::refresh, { model.logout(shows::clear) }) { id ->
+                        nav.navigate("detail/$id") { launchSingleTop = true }
+                    }
                 }
+            }
+            composable(
+                "detail/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) {
+                if (state.signedIn == true) DetailScreen { nav.popBackStack() }
             }
         }
     }

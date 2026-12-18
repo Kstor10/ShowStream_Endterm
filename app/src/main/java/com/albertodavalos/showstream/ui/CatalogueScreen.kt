@@ -41,7 +41,7 @@ internal fun Poster(show: Show, modifier: Modifier, large: Boolean = false) {
 
 @Composable
 fun CatalogueScreen(
-    state: CatalogueState, busy: Boolean, retry: () -> Unit, logout: () -> Unit
+    state: CatalogueState, busy: Boolean, retry: () -> Unit, logout: () -> Unit, open: (Int) -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -69,7 +69,7 @@ fun CatalogueScreen(
         if (!busy && state.shows.isNotEmpty()) {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 20.dp)) {
                 items(state.shows, key = { it.id }) { show ->
-                    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
+                    Card(onClick = { open(show.id) }, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Poster(show, Modifier.size(86.dp, 128.dp))
                             Column(Modifier.weight(1f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -90,5 +90,5 @@ fun CatalogueScreen(
 @Preview
 @Composable
 private fun ErrorPreview() {
-    CatalogueScreen(CatalogueState(loading = false, failed = true), false, {}, {})
+    CatalogueScreen(CatalogueState(loading = false, failed = true), false, {}, {}, {})
 }

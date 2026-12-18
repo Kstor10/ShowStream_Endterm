@@ -24,4 +24,14 @@
     <string name="running">En emisión</string>
     <string name="upcoming">Próximamente</string>
     <string name="paused">En pausa</string>
+    <string name="back">Volver al catálogo</string>
+    <string name="site">Más info (sitio oficial)</string>
+    <string name="no_browser">No se ha podido abrir el sitio oficial.</string>
+    <string name="no_show">Esta serie ya no está disponible.</string>
+    <string name="summary">Sinopsis</string>
+    <string name="no_summary">Sinopsis no disponible.</string>
+    <string name="duration">%1$d min</string>
+    <string name="premiere">Estreno · %1$s</string>
+    <string name="language">Idioma · %1$s</string>
+    <string name="network">Cadena o plataforma · %1$s</string>
 </resources>
