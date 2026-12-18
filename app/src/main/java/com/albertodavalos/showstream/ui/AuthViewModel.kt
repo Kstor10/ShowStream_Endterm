@@ -46,7 +46,8 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         submit { auth.login(email, password) }
     }
 
-    fun logout() = submit {
+    fun logout(clear: suspend () -> Unit) = submit {
+        clear()
         auth.logout()
         false
     }

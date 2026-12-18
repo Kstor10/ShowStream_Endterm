@@ -13,4 +13,15 @@
     <string name="session_error">No se ha podido acceder a la sesión local.</string>
     <string name="network_error">No se pudo iniciar sesión. Comprueba la conexión y vuelve a intentarlo.</string>
     <string name="connecting">Iniciando sesión…</string>
+    <string name="loading">Cargando series…</string>
+    <string name="retry">Reintentar</string>
+    <string name="load_error">No se pudo cargar el catálogo. Comprueba tu conexión.</string>
+    <string name="cached">No se pudo actualizar. Estás viendo las series guardadas.</string>
+    <string name="empty">El catálogo está vacío.</string>
+    <string name="poster">Póster de la serie %1$s</string>
+    <string name="score">★ %1$.1f</string>
+    <string name="ended">Finalizada</string>
+    <string name="running">En emisión</string>
+    <string name="upcoming">Próximamente</string>
+    <string name="paused">En pausa</string>
 </resources>

@@ -1,6 +1,7 @@
 import java.util.Properties
 
 plugins {
+    alias(libs.plugins.ksp)
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
@@ -45,6 +46,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network)
     implementation(libs.navigation.compose)
     implementation(libs.datastore)
     implementation(libs.lifecycle.ui)

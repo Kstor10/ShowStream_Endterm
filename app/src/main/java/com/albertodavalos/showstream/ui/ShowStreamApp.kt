@@ -45,12 +45,9 @@ fun ShowStreamApp(model: AuthViewModel = viewModel()) {
             composable("login") { LoginScreen(state, model::login) }
             composable("shows") {
                 if (state.signedIn == true) {
-                    Column(Modifier.padding(24.dp)) {
-                        Text(stringResource(R.string.catalogue), style = MaterialTheme.typography.headlineMedium)
-                        TextButton(onClick = model::logout, enabled = !state.busy) {
-                            Text(stringResource(R.string.logout))
-                        }
-                    }
+                    val shows: ShowsViewModel = viewModel()
+                    val catalogue by shows.state.collectAsStateWithLifecycle()
+                    CatalogueScreen(catalogue, state.busy, shows::refresh, { model.logout(shows::clear) })
                 }
             }
         }
